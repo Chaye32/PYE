@@ -1,0 +1,197 @@
+:root {
+  /* Paleta Modo Claro */
+  --primary: #8b5cf6;
+  --secondary: #06b6d4;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --item-bg: #f1f5f9; /* Color para sub-elementos como stat-items */
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --tab-bg: rgba(255, 255, 255, 0.7);
+  --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+  --radius: 16px;
+}
+
+.dark-theme {
+  /* Paleta Modo Oscuro */
+  --bg: #020617;
+  --card-bg: #1e293b;
+  --item-bg: #0f172a;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --primary: #a78bfa;
+  --tab-bg: rgba(30, 41, 59, 0.7);
+  --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* TABS MEJORADOS */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 3rem;
+  padding: 0.5rem;
+  background: var(--tab-bg);
+  backdrop-filter: blur(12px);
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: var(--shadow);
+}
+
+.tab {
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+}
+
+.tab.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* TARJETAS Y CONTENIDO */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+.card h2 {
+  font-size: 1rem;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+}
+
+/* INPUTS ADAPTATIVOS */
+textarea, input {
+  width: 100%;
+  padding: 0.85rem;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--item-bg);
+  color: var(--text);
+  font-family: inherit;
+}
+
+textarea:focus, input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* ELEMENTOS DE ESTADÍSTICA */
+.stat-item {
+  background: var(--item-bg);
+  padding: 1rem;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* TABLAS LEGIBLES */
+.table-container {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: var(--item-bg);
+  padding: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+td {
+  padding: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+/* BOTONES */
+button {
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* DIAGRAMA TALLO Y HOJA */
+.stem-leaf {
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--item-bg);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+/* GRÁFICOS (CHART.JS) - Ajuste de opacidad para mejor contraste */
+canvas {
+  filter: var(--is-dark, brightness(1));
+}
